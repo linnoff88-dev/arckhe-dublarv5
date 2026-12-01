@@ -1,3 +1,5 @@
+[![arckhe-dublarv5 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dublarv5/)
+
 # Dublar Pro v5
 
 Pipeline completo de processamento de video com IA. Baixa, transcreve, traduz, dubla e corta videos usando modelos locais e na nuvem. Interface web com monitor em tempo real e suporte a GPU via Docker.
@@ -20,31 +22,31 @@ Pipeline completo de processamento de video com IA. Baixa, transcreve, traduz, d
 ## Arquitetura
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    Frontend (Next.js)                         â”‚
-â”‚                    http://localhost:3000                      â”‚
-â”‚  Dashboard | Dublar | Transcrever | Cortar | Baixar | Jobs   â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                           â”‚ REST + WebSocket
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                   Backend (FastAPI)                           â”‚
-â”‚                   http://localhost:8000                       â”‚
-â”‚  Job Manager | Model Manager | System Monitor | WebSocket    â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                           â”‚ Docker subprocess
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚              Pipelines (montados como volume no Docker)       â”‚
-â”‚  dublar_pro_v5.py | clipar_v1.py | transcrever_v1.py        â”‚
-â”‚  baixar_v1.py                                                â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                           â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                     Motores de IA                             â”‚
-â”‚  ASR: Whisper large-v3, Parakeet 1.1B                        â”‚
-â”‚  TTS: Edge TTS, Bark, XTTS, Piper                            â”‚
-â”‚  Traducao: M2M100, Ollama (qualquer modelo local)            â”‚
-â”‚  LLM: Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌─────────────────────────────────────────────────────────────┐
+│                    Frontend (Next.js)                         │
+│                    http://localhost:3000                      │
+│  Dashboard | Dublar | Transcrever | Cortar | Baixar | Jobs   │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ REST + WebSocket
+┌──────────────────────────▼──────────────────────────────────┐
+│                   Backend (FastAPI)                           │
+│                   http://localhost:8000                       │
+│  Job Manager | Model Manager | System Monitor | WebSocket    │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ Docker subprocess
+┌──────────────────────────▼──────────────────────────────────┐
+│              Pipelines (montados como volume no Docker)       │
+│  dublar_pro_v5.py | clipar_v1.py | transcrever_v1.py        │
+│  baixar_v1.py                                                │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+┌──────────────────────────▼──────────────────────────────────┐
+│                     Motores de IA                             │
+│  ASR: Whisper large-v3, Parakeet 1.1B                        │
+│  TTS: Edge TTS, Bark, XTTS, Piper                            │
+│  Traducao: M2M100, Ollama (qualquer modelo local)            │
+│  LLM: Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -89,7 +91,7 @@ docker build -t dublar-pro:gpu .
 - Cards de acao rapida para cada funcionalidade
 - Tabela de jobs recentes com tipo, status e link para detalhes
 
-### Baixar Video (`/download`) â€” *novo em v5.3.0*
+### Baixar Video (`/download`) — *novo em v5.3.0*
 - Cole o link do video (YouTube, TikTok, Instagram, Facebook, Twitter/X, Twitch, +1000 sites)
 - Escolha a qualidade: Melhor, 1080p, 720p, 480p ou So Audio (MP3)
 - Acompanhe o progresso do download em tempo real
@@ -144,10 +146,10 @@ Cada script tem documentacao detalhada com todos os parametros, exemplos e dicas
 
 | Script | Documentacao |
 |--------|-------------|
-| `baixar_v1.py` | [docs/baixar.md](docs/baixar.md) â€” qualidades, sites suportados, exemplos |
-| `dublar_pro_v5.py` | [docs/dublar.md](docs/dublar.md) â€” pipeline, TTS, sync, traducao |
-| `transcrever_v1.py` | [docs/transcrever.md](docs/transcrever.md) â€” ASR, formatos de saida, idiomas |
-| `clipar_v1.py` | [docs/cortar.md](docs/cortar.md) â€” modo manual, modo viral, providers LLM |
+| `baixar_v1.py` | [docs/baixar.md](docs/baixar.md) — qualidades, sites suportados, exemplos |
+| `dublar_pro_v5.py` | [docs/dublar.md](docs/dublar.md) — pipeline, TTS, sync, traducao |
+| `transcrever_v1.py` | [docs/transcrever.md](docs/transcrever.md) — ASR, formatos de saida, idiomas |
+| `clipar_v1.py` | [docs/cortar.md](docs/cortar.md) — modo manual, modo viral, providers LLM |
 
 ### Exemplos rapidos
 
@@ -192,7 +194,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | POST | `/api/ollama/stop` | Parar servico Ollama |
 | POST | `/api/ollama/pull` | Baixar modelo Ollama |
 
-### Jobs â€” Criar
+### Jobs — Criar
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -204,7 +206,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | POST | `/api/jobs/cut` | Criar job de corte de clips |
 | POST | `/api/jobs/cut/upload` | Criar job de corte com upload |
 
-### Jobs â€” Gerenciar
+### Jobs — Gerenciar
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -215,7 +217,7 @@ python clipar_v1.py --in video.mp4 --outdir ./clips --mode viral --ollama-model 
 | DELETE | `/api/jobs/{id}?delete=true` | Excluir job e arquivos |
 | POST | `/api/jobs/{id}/retry` | Re-tentar job falho |
 
-### Jobs â€” Resultados
+### Jobs — Resultados
 
 | Metodo | Endpoint | Descricao |
 |--------|----------|-----------|
@@ -294,28 +296,28 @@ curl http://localhost:8000/api/jobs/JOB_ID
 
 ```
 jobs/
-â””â”€â”€ {job_id}/
-    â”œâ”€â”€ config.json          # Configuracao do job
-    â”œâ”€â”€ output.log           # Logs de execucao
-    â”œâ”€â”€ stage_times.json     # Tempo por etapa
-    â”œâ”€â”€ dub_work/
-    â”‚   â””â”€â”€ checkpoint.json  # Progresso (last_step_num)
-    â”‚
-    â”œâ”€â”€ dublado/             # Jobs de dublagem
-    â”‚   â””â”€â”€ video_dublado.mp4
-    â”‚
-    â”œâ”€â”€ transcription/       # Jobs de transcricao
-    â”‚   â”œâ”€â”€ transcript.srt
-    â”‚   â”œâ”€â”€ transcript.txt
-    â”‚   â””â”€â”€ transcript.json
-    â”‚
-    â”œâ”€â”€ clips/               # Jobs de corte
-    â”‚   â”œâ”€â”€ clip_01.mp4
-    â”‚   â”œâ”€â”€ clip_02.mp4
-    â”‚   â””â”€â”€ clips.zip
-    â”‚
-    â””â”€â”€ download/            # Jobs de download
-        â””â”€â”€ video.mp4
+└── {job_id}/
+    ├── config.json          # Configuracao do job
+    ├── output.log           # Logs de execucao
+    ├── stage_times.json     # Tempo por etapa
+    ├── dub_work/
+    │   └── checkpoint.json  # Progresso (last_step_num)
+    │
+    ├── dublado/             # Jobs de dublagem
+    │   └── video_dublado.mp4
+    │
+    ├── transcription/       # Jobs de transcricao
+    │   ├── transcript.srt
+    │   ├── transcript.txt
+    │   └── transcript.json
+    │
+    ├── clips/               # Jobs de corte
+    │   ├── clip_01.mp4
+    │   ├── clip_02.mp4
+    │   └── clips.zip
+    │
+    └── download/            # Jobs de download
+        └── video.mp4
 ```
 
 ---
@@ -324,36 +326,36 @@ jobs/
 
 ```
 dublarv5/
-â”œâ”€â”€ dublar_pro_v5.py          # Pipeline de dublagem (10 etapas)
-â”œâ”€â”€ transcrever_v1.py         # Pipeline de transcricao (4 etapas)
-â”œâ”€â”€ clipar_v1.py              # Pipeline de corte de clips
-â”œâ”€â”€ baixar_v1.py              # Download via yt-dlp
-â”œâ”€â”€ requirements.txt          # Dependencias Python do pipeline
-â”œâ”€â”€ Dockerfile                # Container GPU (base: nvidia/pytorch:25.01-py3)
-â”‚
-â”œâ”€â”€ api/                      # Backend FastAPI
-â”‚   â”œâ”€â”€ server.py             # Endpoints REST + WebSocket (versao APP_VERSION)
-â”‚   â”œâ”€â”€ job_manager.py        # Gerenciador de fila e execucao dos jobs
-â”‚   â”œâ”€â”€ model_manager.py      # Opcoes de modelos, vozes, idiomas, Ollama
-â”‚   â”œâ”€â”€ system_monitor.py     # Monitor GPU/CPU/RAM/disco
-â”‚   â””â”€â”€ stats_tracker.py      # Estatisticas e ETAs aprendidos
-â”‚
-â””â”€â”€ web/                      # Frontend Next.js
-    â”œâ”€â”€ next.config.ts        # Proxy reverso para /api â†’ :8000
-    â””â”€â”€ src/
-        â”œâ”€â”€ app/
-        â”‚   â”œâ”€â”€ layout.tsx        # Navbar + tema escuro
-        â”‚   â”œâ”€â”€ page.tsx          # Dashboard
-        â”‚   â”œâ”€â”€ nav-version.tsx   # Versao dinamica no navbar
-        â”‚   â”œâ”€â”€ new/page.tsx      # Formulario de dublagem
-        â”‚   â”œâ”€â”€ transcribe/page.tsx  # Formulario de transcricao
-        â”‚   â”œâ”€â”€ cut/page.tsx      # Formulario de corte
-        â”‚   â”œâ”€â”€ download/page.tsx # Formulario de download
-        â”‚   â””â”€â”€ jobs/
-        â”‚       â”œâ”€â”€ page.tsx      # Lista de jobs
-        â”‚       â””â”€â”€ [id]/page.tsx # Detalhe + progresso em tempo real
-        â””â”€â”€ lib/
-            â””â”€â”€ api.ts            # Funcoes de acesso a API
+├── dublar_pro_v5.py          # Pipeline de dublagem (10 etapas)
+├── transcrever_v1.py         # Pipeline de transcricao (4 etapas)
+├── clipar_v1.py              # Pipeline de corte de clips
+├── baixar_v1.py              # Download via yt-dlp
+├── requirements.txt          # Dependencias Python do pipeline
+├── Dockerfile                # Container GPU (base: nvidia/pytorch:25.01-py3)
+│
+├── api/                      # Backend FastAPI
+│   ├── server.py             # Endpoints REST + WebSocket (versao APP_VERSION)
+│   ├── job_manager.py        # Gerenciador de fila e execucao dos jobs
+│   ├── model_manager.py      # Opcoes de modelos, vozes, idiomas, Ollama
+│   ├── system_monitor.py     # Monitor GPU/CPU/RAM/disco
+│   └── stats_tracker.py      # Estatisticas e ETAs aprendidos
+│
+└── web/                      # Frontend Next.js
+    ├── next.config.ts        # Proxy reverso para /api → :8000
+    └── src/
+        ├── app/
+        │   ├── layout.tsx        # Navbar + tema escuro
+        │   ├── page.tsx          # Dashboard
+        │   ├── nav-version.tsx   # Versao dinamica no navbar
+        │   ├── new/page.tsx      # Formulario de dublagem
+        │   ├── transcribe/page.tsx  # Formulario de transcricao
+        │   ├── cut/page.tsx      # Formulario de corte
+        │   ├── download/page.tsx # Formulario de download
+        │   └── jobs/
+        │       ├── page.tsx      # Lista de jobs
+        │       └── [id]/page.tsx # Detalhe + progresso em tempo real
+        └── lib/
+            └── api.ts            # Funcoes de acesso a API
 ```
 
 ---
@@ -399,7 +401,7 @@ dublarv5/
 | Tipo | Motores | Detalhes |
 |------|---------|----------|
 | **TTS** | Edge TTS, Bark, XTTS, Piper | Ver [docs/dublar.md#motores-tts](docs/dublar.md#motores-tts) |
-| **ASR** | Whisper (tinyâ†’large-v3), Parakeet 1.1B | Ver [docs/transcrever.md#modelos-asr](docs/transcrever.md#modelos-asr) |
+| **ASR** | Whisper (tiny→large-v3), Parakeet 1.1B | Ver [docs/transcrever.md#modelos-asr](docs/transcrever.md#modelos-asr) |
 | **Traducao** | M2M100 418M/1.2B, Ollama | Ver [docs/dublar.md#motores-de-traducao](docs/dublar.md#motores-de-traducao) |
 | **LLM (corte viral)** | Ollama, OpenAI, Anthropic, Groq, DeepSeek, OpenRouter | Ver [docs/cortar.md#providers-llm-modo-viral](docs/cortar.md#providers-llm-modo-viral) |
 
@@ -416,7 +418,7 @@ dublarv5/
 | `OLLAMA_HOST` | `http://localhost:11434` | URL do servidor Ollama |
 | `NEXT_PUBLIC_API_URL` | `""` (relativo) | URL do backend para o frontend |
 
-### Docker â€” Flags obrigatorias
+### Docker — Flags obrigatorias
 
 ```bash
 docker run \
@@ -479,8 +481,8 @@ docker exec {container} pip install -U yt-dlp
 
 | Componente | Detalhes |
 |------------|----------|
-| GPU | NVIDIA GB10 Blackwell â€” CUDA 12.8, driver 580.95 |
-| CPU | ARM64 â€” 20 cores |
+| GPU | NVIDIA GB10 Blackwell — CUDA 12.8, driver 580.95 |
+| CPU | ARM64 — 20 cores |
 | RAM | 119 GB |
 | OS | Ubuntu 24.04 LTS |
 | Base Image | `nvcr.io/nvidia/pytorch:25.01-py3` |
@@ -496,7 +498,3 @@ docker exec {container} pip install -U yt-dlp
 | 5.2.x | Features Cortar (clipar_v1.py) e Transcrever (transcrever_v1.py), modo viral com LLM |
 | 5.1.x | Interface web multi-modo, sistema de jobs com checkpoint e recuperacao |
 | 5.0.x | Pipeline v5 com suporte a Docker GPU Blackwell |
-
----
-
-Projeto adaptado da comunidade ARCKHÉ TDS - ARCKHÉe
