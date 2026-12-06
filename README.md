@@ -1,4 +1,4 @@
-[![arckhe-dublarv5 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dublarv5/)
+[![arckhe-dublarv5 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dublarv5/guia/)
 
 # Dublar Pro v5
 
